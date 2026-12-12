@@ -119,4 +119,4 @@ Then go to **Settings → Pages → Build and deployment**, choose *Deploy from 
 
 ## Contact
 
-Akhsanul — University of Alaska Fairbanks (add your full name and email)
+mohammad akhsanul islam — University of Alaska Fairbanks, mislam24@alaska.edu
