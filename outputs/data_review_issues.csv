@@ -1,0 +1,97 @@
+sheet,item,column,value,problem,action
+1 LOCATION,BSC27,Unnamed: 13,25.9968,stray value in an unlabelled column,ignored
+1 LOCATION,BSC29B,Unnamed: 13,5.6502,stray value in an unlabelled column,ignored
+1 LOCATION,BSC29B,Unnamed: 14,39.0,stray value in an unlabelled column,ignored
+1 LOCATION,BSC26_COL3-1,lat,Shoreline Type,text in a coordinate cell,set to missing
+1 LOCATION,BSC26_COL3-1,lat/lon,"nan, -151.0734",missing latitude and/or longitude,site not mapped (fill COORD_FIXES)
+1 LOCATION,BSC42,lat/lon,"70.01644, nan",missing latitude and/or longitude,site not mapped (fill COORD_FIXES)
+1 LOCATION,ELSN-ASC21-050,lat/lon,"71.27577, nan",missing latitude and/or longitude,site not mapped (fill COORD_FIXES)
+1 LOCATION,PbayT2-1-0,lat/lon,"70.37151, nan",missing latitude and/or longitude,site not mapped (fill COORD_FIXES)
+1 LOCATION,CAHA E1,lat/lon,"nan, nan",missing latitude and/or longitude,site not mapped (fill COORD_FIXES)
+1 LOCATION,CAHA E5,lat/lon,"nan, nan",missing latitude and/or longitude,site not mapped (fill COORD_FIXES)
+1 LOCATION,CAHA E6,lat/lon,"nan, nan",missing latitude and/or longitude,site not mapped (fill COORD_FIXES)
+1 LOCATION,CAHA-T1-01,lat/lon,"nan, nan",missing latitude and/or longitude,site not mapped (fill COORD_FIXES)
+1 LOCATION,CAHA-T1-02,lat/lon,"nan, nan",missing latitude and/or longitude,site not mapped (fill COORD_FIXES)
+1 LOCATION,CAHA-T1-03,lat/lon,"nan, nan",missing latitude and/or longitude,site not mapped (fill COORD_FIXES)
+1 LOCATION,CAHA-T1-04,lat/lon,"nan, nan",missing latitude and/or longitude,site not mapped (fill COORD_FIXES)
+1 LOCATION,CAHA-T1-05,lat/lon,"nan, nan",missing latitude and/or longitude,site not mapped (fill COORD_FIXES)
+1 LOCATION,CAHA-T1-07,lat/lon,"nan, nan",missing latitude and/or longitude,site not mapped (fill COORD_FIXES)
+1 LOCATION,CAHA-T1-09,lat/lon,"nan, nan",missing latitude and/or longitude,site not mapped (fill COORD_FIXES)
+1 LOCATION,CAHA-T1-09b,lat/lon,"nan, nan",missing latitude and/or longitude,site not mapped (fill COORD_FIXES)
+1 LOCATION,CAHA-T1-11,lat/lon,"nan, nan",missing latitude and/or longitude,site not mapped (fill COORD_FIXES)
+2 SOIL,43 rows,PlotID,,rows without a PlotID (blank/trailing rows),dropped
+2 SOIL,2 cells,top_cm,"85+, >200",text in numeric column (ns / na / below detection / open-ended depth),treated as missing
+2 SOIL,2 cells,bot_cm,"210+, 50+",text in numeric column (ns / na / below detection / open-ended depth),treated as missing
+2 SOIL,2 cells,mid_cm,can not locate,text in numeric column (ns / na / below detection / open-ended depth),treated as missing
+2 SOIL,93 cells,pH,"no sample, ns",text in numeric column (ns / na / below detection / open-ended depth),treated as missing
+2 SOIL,128 cells,EC,ns,text in numeric column (ns / na / below detection / open-ended depth),treated as missing
+2 SOIL,4 cells,C_pct,"no sample, ns",text in numeric column (ns / na / below detection / open-ended depth),treated as missing
+2 SOIL,9 cells,N_pct,"<.01, ns",text in numeric column (ns / na / below detection / open-ended depth),treated as missing
+2 SOIL,259 cells,sand,"<.01, <.1, na, no sample, ns",text in numeric column (ns / na / below detection / open-ended depth),treated as missing
+2 SOIL,254 cells,silt,"na, ns",text in numeric column (ns / na / below detection / open-ended depth),treated as missing
+2 SOIL,254 cells,clay,"na, ns",text in numeric column (ns / na / below detection / open-ended depth),treated as missing
+2 SOIL,Sample Type,sample_type,"?, Bulk, C14, Gravimetric, Volume, Volumetric, bulk, bulk-Fugen, volumetric","inconsistent labels (Volumetric/volumetric/Volume, Bulk/bulk/bulk-Fugen, ?)",harmonised
+2 SOIL,171 rows,Thermal State,blank,thermal state (AL/PF) not recorded,labelled 'unknown'; included only in all-sample statistics
+2 SOIL,BSC11 (row 127),Density(g/cm3),0.0214,bulk density <= 0.05 or > 2.65 g/cm3,set to missing
+2 SOIL,BSC15 (row 155),Density(g/cm3),0.0367,bulk density <= 0.05 or > 2.65 g/cm3,set to missing
+2 SOIL,BSC41 (row 608),Density(g/cm3),0.0161,bulk density <= 0.05 or > 2.65 g/cm3,set to missing
+2 SOIL,CAHA E5 (row 1043),Density(g/cm3),0.0017,bulk density <= 0.05 or > 2.65 g/cm3,set to missing
+2 SOIL,CAHA E5 (row 1044),Density(g/cm3),0.0042,bulk density <= 0.05 or > 2.65 g/cm3,set to missing
+2 SOIL,CAHA E5 (row 1045),Density(g/cm3),0.0039,bulk density <= 0.05 or > 2.65 g/cm3,set to missing
+2 SOIL,CAHA-T1-09c (row 1284),Density(g/cm3),-0.0371,bulk density <= 0.05 or > 2.65 g/cm3,set to missing
+2 SOIL,BSC11 (row 127),Moisture(%wt),4288,gravimetric moisture > 2000 %,set to missing
+2 SOIL,BSC15 (row 155),Moisture(%wt),3769,gravimetric moisture > 2000 %,set to missing
+2 SOIL,BSC17 (row 200),Moisture(%wt),2825,gravimetric moisture > 2000 %,set to missing
+2 SOIL,BSC41 (row 608),Moisture(%wt),13342,gravimetric moisture > 2000 %,set to missing
+2 SOIL,CAHA E5 (row 1043),Moisture(%wt),47995,gravimetric moisture > 2000 %,set to missing
+2 SOIL,CAHA E5 (row 1044),Moisture(%wt),20500,gravimetric moisture > 2000 %,set to missing
+2 SOIL,CAHA E5 (row 1045),Moisture(%wt),20488,gravimetric moisture > 2000 %,set to missing
+2 SOIL,CAHA-T1-09 (row 1252),Moisture(%wt),7314,gravimetric moisture > 2000 %,set to missing
+2 SOIL,CAHA-T1-09 (row 1253),Moisture(%wt),16339,gravimetric moisture > 2000 %,set to missing
+2 SOIL,BSC15 (row 155),Moisture(%vol),150.7,volumetric water/ice content > 100 % (impossible),kept; handled by the volume-closure check in section 4
+2 SOIL,BSC16 (row 166),Moisture(%vol),100.8,volumetric water/ice content > 100 % (impossible),kept; handled by the volume-closure check in section 4
+2 SOIL,BSC35 (row 489),Moisture(%vol),102.0,volumetric water/ice content > 100 % (impossible),kept; handled by the volume-closure check in section 4
+2 SOIL,BSC41 (row 608),Moisture(%vol),234.4,volumetric water/ice content > 100 % (impossible),kept; handled by the volume-closure check in section 4
+2 SOIL,CAHA E5 (row 1042),Moisture(%vol),122.9,volumetric water/ice content > 100 % (impossible),kept; handled by the volume-closure check in section 4
+2 SOIL,CAHA E6 (row 1061),Moisture(%vol),129.0,volumetric water/ice content > 100 % (impossible),kept; handled by the volume-closure check in section 4
+2 SOIL,CAHA E6 (row 1062),Moisture(%vol),136.3,volumetric water/ice content > 100 % (impossible),kept; handled by the volume-closure check in section 4
+2 SOIL,CAHA E6 (row 1063),Moisture(%vol),122.1,volumetric water/ice content > 100 % (impossible),kept; handled by the volume-closure check in section 4
+2 SOIL,CAHA E6 (row 1064),Moisture(%vol),124.4,volumetric water/ice content > 100 % (impossible),kept; handled by the volume-closure check in section 4
+2 SOIL,CAHA E6 (row 1065),Moisture(%vol),122.7,volumetric water/ice content > 100 % (impossible),kept; handled by the volume-closure check in section 4
+2 SOIL,CAHA E6 (row 1066),Moisture(%vol),126.4,volumetric water/ice content > 100 % (impossible),kept; handled by the volume-closure check in section 4
+2 SOIL,CAHA E6 (row 1067),Moisture(%vol),110.9,volumetric water/ice content > 100 % (impossible),kept; handled by the volume-closure check in section 4
+2 SOIL,CAHA E6 (row 1068),Moisture(%vol),108.7,volumetric water/ice content > 100 % (impossible),kept; handled by the volume-closure check in section 4
+2 SOIL,CAHA E6 (row 1071),Moisture(%vol),109.0,volumetric water/ice content > 100 % (impossible),kept; handled by the volume-closure check in section 4
+2 SOIL,CAHA E6 (row 1072),Moisture(%vol),134.3,volumetric water/ice content > 100 % (impossible),kept; handled by the volume-closure check in section 4
+2 SOIL,CAHA E6 (row 1073),Moisture(%vol),129.4,volumetric water/ice content > 100 % (impossible),kept; handled by the volume-closure check in section 4
+2 SOIL,CAHA E6 (row 1074),Moisture(%vol),108.8,volumetric water/ice content > 100 % (impossible),kept; handled by the volume-closure check in section 4
+2 SOIL,CAHA E6 (row 1075),Moisture(%vol),120.1,volumetric water/ice content > 100 % (impossible),kept; handled by the volume-closure check in section 4
+2 SOIL,CAHA E6 (row 1077),Moisture(%vol),111.8,volumetric water/ice content > 100 % (impossible),kept; handled by the volume-closure check in section 4
+2 SOIL,CAHA E6 (row 1078),Moisture(%vol),123.4,volumetric water/ice content > 100 % (impossible),kept; handled by the volume-closure check in section 4
+2 SOIL,CAHA E6 (row 1079),Moisture(%vol),127.3,volumetric water/ice content > 100 % (impossible),kept; handled by the volume-closure check in section 4
+2 SOIL,CAHA-T1-01 (row 1114),Moisture(%vol),100.6,volumetric water/ice content > 100 % (impossible),kept; handled by the volume-closure check in section 4
+2 SOIL,CAHA-T1-02 (row 1128),Moisture(%vol),104.0,volumetric water/ice content > 100 % (impossible),kept; handled by the volume-closure check in section 4
+2 SOIL,CAHA-T1-02 (row 1129),Moisture(%vol),105.4,volumetric water/ice content > 100 % (impossible),kept; handled by the volume-closure check in section 4
+2 SOIL,CAHA-T1-05 (row 1176),Moisture(%vol),110.5,volumetric water/ice content > 100 % (impossible),kept; handled by the volume-closure check in section 4
+2 SOIL,CAHA-T1-08 (row 1233),Moisture(%vol),108.7,volumetric water/ice content > 100 % (impossible),kept; handled by the volume-closure check in section 4
+2 SOIL,CAHA-T1-09b (row 1262),Moisture(%vol),102.3,volumetric water/ice content > 100 % (impossible),kept; handled by the volume-closure check in section 4
+2 SOIL,CAHA-T1-09c (row 1272),Moisture(%vol),101.9,volumetric water/ice content > 100 % (impossible),kept; handled by the volume-closure check in section 4
+2 SOIL,CAHA-T1-10 (row 1299),Moisture(%vol),116.6,volumetric water/ice content > 100 % (impossible),kept; handled by the volume-closure check in section 4
+2 SOIL,CAHA-T1-10 (row 1301),Moisture(%vol),111.4,volumetric water/ice content > 100 % (impossible),kept; handled by the volume-closure check in section 4
+2 SOIL,CAHA-T1-10 (row 1305),Moisture(%vol),104.6,volumetric water/ice content > 100 % (impossible),kept; handled by the volume-closure check in section 4
+2 SOIL,CAHA-T1-11 (row 1322),Moisture(%vol),123.4,volumetric water/ice content > 100 % (impossible),kept; handled by the volume-closure check in section 4
+2 SOIL,CAHA-T1-11 (row 1324),Moisture(%vol),107.8,volumetric water/ice content > 100 % (impossible),kept; handled by the volume-closure check in section 4
+2 SOIL,CAHA-T1-11 (row 1327),Moisture(%vol),104.7,volumetric water/ice content > 100 % (impossible),kept; handled by the volume-closure check in section 4
+2 SOIL,(ELS-ER05)Bluff,PlotID,1 samples,no matching site in location sheet,"kept, not mapped"
+2 SOIL,COL1-1,PlotID,21 samples,no matching site in location sheet,"kept, not mapped"
+2 SOIL,COL1-2,PlotID,15 samples,no matching site in location sheet,"kept, not mapped"
+2 SOIL,ELS 3-5m,PlotID,2 samples,no matching site in location sheet,"kept, not mapped"
+2 SOIL,ELS-ER05,PlotID,30 samples,no matching site in location sheet,"kept, not mapped"
+2 SOIL,ELS-L13,PlotID,22 samples,no matching site in location sheet,"kept, not mapped"
+2 SOIL,ELS-L13b,PlotID,4 samples,no matching site in location sheet,"kept, not mapped"
+2 SOIL,PBAY3-0,PlotID,10 samples,no matching site in location sheet,"kept, not mapped"
+2 SOIL,PBAY3-1,PlotID,10 samples,no matching site in location sheet,"kept, not mapped"
+2 SOIL,PBay3,PlotID,1 samples,no matching site in location sheet,"kept, not mapped"
+2 SOIL,Pbay3-100,PlotID,3 samples,no matching site in location sheet,"kept, not mapped"
+2 SOIL,Pbay3-25,PlotID,3 samples,no matching site in location sheet,"kept, not mapped"
+2 SOIL,Pbay3-5,PlotID,3 samples,no matching site in location sheet,"kept, not mapped"

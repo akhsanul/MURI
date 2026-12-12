@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thermal properties — northern Alaska coast</title>
+<meta name="claude:search" content="Interactive map of coastal soil sites along the Beaufort Sea coast of northern Alaska. Pick a property from a drop-down to colour the site markers, then click a site to see a table of active-layer and permafrost values, a depth profile and its samples. Covers thermal conductivity, heat capacity, ice content and shoreline erosion rates on an offline coastline basemap.">
+<style>
+__LEAFLET_CSS__
+</style>
+<script>
+__LEAFLET_JS__
+</script>
+<style>
+  :root { --ink:#1d2430; --muted:#5b6573; --line:#e3e6ea; --bg:#f7f8fa; --accent:#0b6e99; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; height:100%; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size:13px; color:var(--ink); }
+  #app { display:flex; height:100%; }
+  #map { flex:1; min-width:0; background:#dce9f1; }
+  .place { font-size:11px; color:#4a5260; font-weight:600; white-space:nowrap; text-shadow:0 0 3px #fff,0 0 3px #fff; }
+  .grat { font-size:10px; color:#7a8594; white-space:nowrap; }
+  #side { width:410px; max-width:48vw; overflow-y:auto; border-left:1px solid var(--line); background:var(--bg); padding:14px 16px 24px; }
+  h1 { font-size:16px; margin:0 0 4px; }
+  h2 { font-size:14px; margin:0 0 6px; }
+  h3 { font-size:12px; margin:12px 0 4px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+  .sub { color:var(--muted); margin-bottom:12px; line-height:1.4; }
+  label { font-weight:600; display:block; margin-bottom:4px; }
+  select { width:100%; padding:6px 8px; font-size:13px; border:1px solid #c9ced6; border-radius:5px; background:#fff; }
+  .bar { height:12px; border-radius:3px; margin-top:10px; }
+  .ticks { display:flex; justify-content:space-between; color:var(--muted); font-size:11px; margin-top:2px; font-variant-numeric:tabular-nums; }
+  .legnote { color:var(--muted); font-size:11.5px; margin-top:3px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:7px; padding:10px 12px; margin-top:12px; }
+  .muted { color:var(--muted); }
+  table { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums; }
+  td, th { padding:3px 4px; border-bottom:1px solid #eef0f3; text-align:right; vertical-align:top; }
+  td:first-child, th:first-child { text-align:left; }
+  th { font-weight:600; color:#3b4452; font-size:11.5px; }
+  .kv td:first-child { color:var(--muted); width:52%; }
+  .kv td { text-align:left; }
+  .n { color:#9aa2ad; font-size:10.5px; }
+  details summary { cursor:pointer; color:var(--accent); margin-top:8px; }
+  .samples { font-size:11px; }
+  .samples td, .samples th { padding:2px 3px; }
+  .hl { background:#fff7d6; }
+  .leaflet-tooltip { font-size:12px; }
+  @media (max-width: 760px) { #app { flex-direction:column; } #map { height:55vh; flex:none; } #side { width:100%; max-width:none; border-left:none; border-top:1px solid var(--line); } }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="map"></div>
+  <div id="side">
+    <h1>Coastal soil thermal properties, northern Alaska</h1>
+    <div class="sub">NSF-OPP-0436179 soil data (Ping, Guo, Shur, Jorgenson). Thermal values are <b>derived</b> from measured moisture, bulk density, carbon and texture (Johansen / Côté–Konrad). They are not direct measurements. Markers show site medians.</div>
+    <label for="prop">Colour sites by</label>
+    <select id="prop"></select>
+    <div id="legend"></div>
+    <div id="details" class="card"><span class="muted">Click a site on the map to see its thermal properties.</span></div>
+    <div class="card muted" id="foot" style="font-size:11.5px"></div>
+  </div>
+</div>
+<script>
+const DATA = __DATA__;
+const VIRIDIS = ['#440154','#482878','#3e4989','#31688e','#26828e','#1f9e89','#35b779','#6ece58','#b5de2b','#fde725'];
+const RDBU = ['#b2182b','#d6604d','#f4a582','#fddbc7','#f7f7f7','#d1e5f0','#92c5de','#4393c3','#2166ac'];
+const hex2rgb = h => [1,3,5].map(i => parseInt(h.slice(i, i+2), 16));
+function interp(stops, t) {
+  t = Math.max(0, Math.min(1, t));
+  const x = t * (stops.length - 1), i = Math.min(Math.floor(x), stops.length - 2), f = x - i;
+  const a = hex2rgb(stops[i]), b = hex2rgb(stops[i+1]);
+  return 'rgb(' + a.map((v, k) => Math.round(v + (b[k] - v) * f)).join(',') + ')';
+}
+const fmt = (v, d) => (v === null || v === undefined || Number.isNaN(v)) ? '–' : Number(v).toFixed(d);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+const map = L.map('map', { zoomSnap: 0.25, preferCanvas: false, attributionControl: true }).setView([70.6, -149.2], 6.25);
+// Offline basemap: Natural Earth 10 m land (embedded), graticule and place names. No internet needed.
+const LAND = __LAND__;
+L.geoJSON(LAND, { interactive: false, style: { color: '#9a9a9a', weight: 0.8, fillColor: '#efebe1', fillOpacity: 1 } }).addTo(map);
+const grat = L.layerGroup().addTo(map);
+for (let lon = -160; lon <= -139; lon += 2) {
+  L.polyline([[68.5, lon], [72.2, lon]], { color: '#b9c3cf', weight: 0.6, dashArray: '3 4', interactive: false }).addTo(grat);
+  L.marker([69.62, lon], { interactive: false, icon: L.divIcon({ className: 'grat', html: Math.abs(lon) + '°W', iconSize: null, iconAnchor: [-2, 0] }) }).addTo(grat);
+}
+for (let lat = 69; lat <= 72; lat += 0.5) {
+  L.polyline([[lat, -160], [lat, -139]], { color: '#b9c3cf', weight: 0.6, dashArray: '3 4', interactive: false }).addTo(grat);
+  L.marker([lat, -157.4], { interactive: false, icon: L.divIcon({ className: 'grat', html: lat.toFixed(1) + '°N', iconSize: null, iconAnchor: [0, 12] }) }).addTo(grat);
+}
+[['Utqiaġvik', 71.29, -156.79], ['Cape Halkett', 70.80, -152.2], ['Prudhoe Bay', 70.25, -148.34], ['Barter Island', 70.13, -143.65], ['Beaufort Sea', 71.2, -147.5]]
+  .forEach(([n, la, lo]) => L.marker([la, lo], { interactive: false, icon: L.divIcon({ className: 'place', html: n, iconSize: null, iconAnchor: [-6, -6] }) }).addTo(map));
+map.setMaxBounds([[68.3, -162], [72.6, -137]]);
+map.options.minZoom = 5;
+map.attributionControl.addAttribution('Coastline: Natural Earth');
+L.control.scale({ imperial: false }).addTo(map);
+
+const sel = document.getElementById('prop');
+DATA.groups.forEach(g => {
+  if (!g.props.length) return;
+  const og = document.createElement('optgroup'); og.label = g.name;
+  g.props.forEach(k => { const o = document.createElement('option'); o.value = k; o.textContent = DATA.props[k].label; og.appendChild(o); });
+  sel.appendChild(og);
+});
+sel.value = DATA.default;
+
+const markers = [];
+let current = null;
+DATA.sites.forEach(s => {
+  const m = L.circleMarker([s.lat, s.lon], { radius: 7, weight: 1.2, color: '#222', fillOpacity: 0.92 });
+  m.on('click', () => showSite(s, m));
+  m.addTo(map);
+  markers.push([s, m]);
+});
+
+const val = (s, k) => (s.values[k] ? s.values[k].med : null);
+function colorFor(k, v) {
+  const p = DATA.props[k];
+  if (v === null || v === undefined) return null;
+  return interp(p.diverging ? RDBU : VIRIDIS, (v - p.vmin) / (p.vmax - p.vmin));
+}
+function restyle() {
+  const k = sel.value, p = DATA.props[k];
+  markers.forEach(([s, m]) => {
+    const v = val(s, k), c = colorFor(k, v);
+    if (c) m.setStyle({ fillColor: c, fillOpacity: 0.92, color: '#222', radius: 7, weight: 1.2 });
+    else   m.setStyle({ fillColor: '#ffffff', fillOpacity: 0.5, color: '#8a93a0', radius: 5, weight: 1 });
+    if (s === current) m.setStyle({ color: '#ff2d55', weight: 3 });
+    const n = s.values[k] && s.values[k].n;
+    m.unbindTooltip().bindTooltip(`<b>${esc(s.site)}</b><br>${esc(p.label)}: ${v === null ? 'no data' : fmt(v, p.dec) + ' ' + esc(p.unit)}${n > 1 ? ' (n=' + n + ')' : ''}`);
+  });
+  const stops = p.diverging ? RDBU : VIRIDIS;
+  const mid = (p.vmin + p.vmax) / 2;
+  document.getElementById('legend').innerHTML =
+    `<div class="bar" style="background:linear-gradient(to right,${stops.join(',')})"></div>
+     <div class="ticks"><span>≤ ${fmt(p.vmin, p.dec)}</span><span>${fmt(mid, p.dec)}</span><span>≥ ${fmt(p.vmax, p.dec)}</span></div>
+     <div class="legnote">${esc(p.unit)} · ${p.diverging ? 'site value, colour range clipped at 95th percentile of |value|' : 'site median, colour range = 2nd–98th percentile'}${p.note ? ' · ' + esc(p.note) : ''} · ${p.nsites} sites with data; white = no data</div>`;
+  if (current) showSite(current, null, true);
+}
+sel.addEventListener('change', restyle);
+
+function profileSVG(pr) {
+  if (!pr.length) return '<div class="muted">No samples with derived thermal properties at this site.</div>';
+  const W = 370, H = 230, ml = 44, mr = 12, mt = 26, mb = 34;
+  const dmax = Math.max(...pr.map(p => p.d)) * 1.06 || 1;
+  const kmax = Math.max(2.5, ...pr.map(p => Math.max(p.kf || 0, p.kt || 0))) * 1.05;
+  const X = v => ml + (W - ml - mr) * v / kmax, Y = d => mt + (H - mt - mb) * d / dmax;
+  let s = `<svg width="${W}" height="${H}" font-size="10" style="max-width:100%">`;
+  for (let v = 0; v <= kmax + 1e-9; v += 0.5) s += `<line x1="${X(v)}" x2="${X(v)}" y1="${mt}" y2="${H-mb}" stroke="#eef0f3"/><text x="${X(v)}" y="${mt-6}" text-anchor="middle" fill="#5b6573">${v.toFixed(1)}</text>`;
+  const step = [10,20,25,50,100,200,500].find(t => dmax / t <= 6) || 1000;
+  for (let d = 0; d <= dmax; d += step) s += `<line x1="${ml}" x2="${W-mr}" y1="${Y(d)}" y2="${Y(d)}" stroke="#eef0f3"/><text x="${ml-5}" y="${Y(d)+3}" text-anchor="end" fill="#5b6573">${d}</text>`;
+  s += `<text x="${(ml + W - mr)/2}" y="${H-6}" text-anchor="middle" fill="#3b4452">Thermal conductivity (W m⁻¹ K⁻¹)</text>`;
+  s += `<text transform="translate(11,${(mt + H - mb)/2}) rotate(-90)" text-anchor="middle" fill="#3b4452">Depth (cm)</text>`;
+  pr.forEach(p => {
+    const al = p.s === 'AL';
+    if (p.kf !== null) s += `<circle cx="${X(p.kf)}" cy="${Y(p.d)}" r="3.6" fill="#0072B2" fill-opacity="0.85"><title>${p.d} cm · ${p.s} · k frozen ${fmt(p.kf,2)}</title></circle>`;
+    if (p.kt !== null) s += `<circle cx="${X(p.kt)}" cy="${Y(p.d)}" r="3.6" fill="none" stroke="#D55E00" stroke-width="1.4"><title>${p.d} cm · ${p.s} · k thawed ${fmt(p.kt,2)}</title></circle>`;
+    if (al) s += `<text x="${W-mr}" y="${Y(p.d)+3}" text-anchor="end" fill="#E69F00" font-size="9">AL</text>`;
+  });
+  s += `<circle cx="${ml+8}" cy="${H-mb-26}" r="3.6" fill="#0072B2"/><text x="${ml+15}" y="${H-mb-23}" fill="#3b4452">frozen</text>`;
+  s += `<circle cx="${ml+8}" cy="${H-mb-12}" r="3.6" fill="none" stroke="#D55E00" stroke-width="1.4"/><text x="${ml+15}" y="${H-mb-9}" fill="#3b4452">thawed</text>`;
+  return s + '</svg><div class="muted" style="font-size:11px">"AL" at the right edge marks active-layer samples; the rest are permafrost or unrecorded.</div>';
+}
+
+function showSite(s, m, keep) {
+  current = s;
+  if (!keep) restyle();
+  const k = sel.value;
+  let h = `<h2>${esc(s.site)}</h2><div class="muted" style="margin-bottom:6px">${fmt(s.lat,4)}° N, ${fmt(Math.abs(s.lon),4)}° W</div>`;
+  h += '<table class="kv">';
+  for (const [key, v] of Object.entries(s.info)) if (v !== null && v !== '') h += `<tr><td>${esc(key)}</td><td>${typeof v === 'number' ? fmt(v, Math.abs(v) < 10 ? 2 : 0) : esc(v)}</td></tr>`;
+  h += '</table>';
+  h += '<h3>Site medians (n = samples)</h3><table><tr><th>Property</th><th>Active layer</th><th>Permafrost</th><th>All</th></tr>';
+  DATA.rows.forEach(([p, label, unit, dec]) => {
+    const t = s.table[p];
+    const cell = x => x[0] === null ? '<span class="n">–</span>' : `${fmt(x[0], dec)} <span class="n">(${x[1]})</span>`;
+    const isSel = k.startsWith(p + '__');
+    h += `<tr class="${isSel ? 'hl' : ''}"><td>${esc(label)} <span class="n">${esc(unit)}</span></td><td>${cell(t.AL)}</td><td>${cell(t.PF)}</td><td>${cell(t.ALL)}</td></tr>`;
+  });
+  h += '</table><h3>Conductivity profile</h3>' + profileSVG(s.profile);
+  if (s.samples.length) {
+    h += `<details><summary>All ${s.samples.length} samples with moisture or carbon</summary><table class="samples"><tr><th>PlotID</th><th>Depth cm</th><th>State</th><th>w %</th><th>ρb</th><th>C %</th><th>θice</th><th>k f</th><th>k t</th><th>C f</th><th>C t</th><th>Lv</th></tr>`;
+    s.samples.forEach(r => {
+      h += `<tr><td>${esc(r[0])}</td><td>${fmt(r[1],0)}</td><td>${esc(r[2])}</td><td>${fmt(r[3],0)}</td><td>${fmt(r[4],2)}</td><td>${fmt(r[5],1)}</td><td>${fmt(r[6],2)}</td><td>${fmt(r[7],2)}</td><td>${fmt(r[8],2)}</td><td>${fmt(r[9],2)}</td><td>${fmt(r[10],2)}</td><td>${fmt(r[11],0)}</td></tr>`;
+    });
+    h += '</table><div class="muted" style="font-size:10.5px;margin-top:4px">w gravimetric moisture; ρb dry bulk density g cm⁻³; θice volumetric ice m³ m⁻³; k W m⁻¹ K⁻¹; C MJ m⁻³ K⁻¹; Lv MJ m⁻³; f/t frozen/thawed. "–" means not measured or failed the volume check.</div></details>';
+  }
+  document.getElementById('details').innerHTML = h;
+}
+
+document.getElementById('foot').innerHTML =
+  `<b>Not shown on the map.</b> Sites with soil data but no coordinates in the workbook: ${esc(DATA.unmapped.join(', ') || 'none')}. ` +
+  `Soil PlotIDs with no matching location: ${esc(DATA.unmatched.join(', ') || 'none')}. ` +
+  'Add coordinates to <code>COORD_FIXES</code> in the notebook and rerun to include them.';
+restyle();
+</script>
+</body>
+</html>

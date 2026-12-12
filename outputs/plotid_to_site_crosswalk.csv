@@ -1,0 +1,106 @@
+plot_id,site,match,n_samples
+BSC33,BSC33_PBAY1-0,alias,1
+COL3-1,BSC26_COL3-1,alias,21
+ELS-ASC9,ELSN-ASC9-095,alias,18
+PBAY1-1,BSC33_PBAY1-0,alias,13
+BSC28(COL3-1),BSC26_COL3-1,alias via COL3-1,1
+ASC9,ELSN-ASC9-095,assumed: ASC9 transect,1
+ASC9-142,ELSN-ASC9-095,assumed: ASC9 transect,1
+ASC9-592,ELSN-ASC9-095,assumed: ASC9 transect,1
+ASC9-Beach,ELSN-ASC9-095,assumed: ASC9 transect,1
+BI-saltmarsh,BAIS T1-1,assumed: Barter Island salt marsh,8
+BAIS-1-1-1m,BAIS T1-1,assumed: Barter Island transect,1
+BAIS-1-2-1m,BAIS T1-1,assumed: Barter Island transect,1
+BAIS-3-1m,BAIS T1-1,assumed: Barter Island transect,1
+BAIS-4,BAIS T1-1,assumed: Barter Island transect,1
+PBAY2-1-0,PbayT2-1-0,assumed: Prudhoe Bay transect 2,2
+PBAY2-1-1,PbayT2-1-0,assumed: Prudhoe Bay transect 2,1
+PBAY2-1-100,PbayT2-1-0,assumed: Prudhoe Bay transect 2,1
+PBAY2-1-25,PbayT2-1-0,assumed: Prudhoe Bay transect 2,3
+PBAY2-2-1,PbayT2-1-0,assumed: Prudhoe Bay transect 2,10
+PBAY2-2-100,PbayT2-1-0,assumed: Prudhoe Bay transect 2,5
+PBAY2-2-25,PbayT2-1-0,assumed: Prudhoe Bay transect 2,2
+PBAY2-2-5,PbayT2-1-0,assumed: Prudhoe Bay transect 2,1
+BSC29A,BSC29B,assumed: companion profile of BSC29B,15
+BSC41,BSC41b,assumed: same site as BSC41b,8
+COL3-2,BSC26_COL3-1,assumed: second COL3 profile,16
+BSC40B,BSC40b,case difference,17
+BSC41B,BSC41b,case difference,30
+BSC01,BSC01,exact,10
+BSC02,BSC02,exact,16
+BSC03,BSC03,exact,18
+BSC04,BSC04,exact,14
+BSC05,BSC05,exact,13
+BSC06,BSC06,exact,15
+BSC07,BSC07,exact,6
+BSC08,BSC08,exact,12
+BSC10,BSC10,exact,13
+BSC11,BSC11,exact,16
+BSC12,BSC12,exact,13
+BSC15,BSC15,exact,16
+BSC16,BSC16,exact,21
+BSC17,BSC17,exact,18
+BSC18,BSC18,exact,20
+BSC19,BSC19,exact,16
+BSC20,BSC20,exact,18
+BSC21,BSC21,exact,13
+BSC22,BSC22,exact,24
+BSC23,BSC23,exact,17
+BSC24,BSC24,exact,18
+BSC25,BSC25,exact,34
+BSC27,BSC27,exact,20
+BSC29B,BSC29B,exact,12
+BSC30,BSC30,exact,24
+BSC31,BSC31,exact,21
+BSC32,BSC32,exact,16
+BSC34,BSC34,exact,14
+BSC35,BSC35,exact,17
+BSC36,BSC36,exact,14
+BSC37,BSC37,exact,8
+BSC38,BSC38,exact,12
+BSC39,BSC39,exact,21
+BSC40,BSC40,exact,18
+BSC42,BSC42,exact,10
+BSC43,BSC43,exact,10
+BSC44,BSC44,exact,12
+BSC45,BSC45,exact,15
+BSC46,BSC46,exact,15
+BSC47,BSC47,exact,12
+BSC48,BSC48,exact,8
+BSC49,BSC49,exact,16
+BSC50,BSC50,exact,16
+CAHA E1,CAHA E1,exact,18
+CAHA E4,CAHA E4,exact,10
+CAHA E4b,CAHA E4b,exact,10
+CAHA E5,CAHA E5,exact,15
+CAHA E6,CAHA E6,exact,28
+CAHA E7,CAHA E7,exact,13
+CAHA-T1-01,CAHA-T1-01,exact,12
+CAHA-T1-02,CAHA-T1-02,exact,14
+CAHA-T1-03,CAHA-T1-03,exact,18
+CAHA-T1-04,CAHA-T1-04,exact,18
+CAHA-T1-05,CAHA-T1-05,exact,17
+CAHA-T1-06,CAHA-T1-06,exact,23
+CAHA-T1-07,CAHA-T1-07,exact,8
+CAHA-T1-08,CAHA-T1-08,exact,22
+CAHA-T1-09,CAHA-T1-09,exact,17
+CAHA-T1-09b,CAHA-T1-09b,exact,18
+CAHA-T1-09c,CAHA-T1-09c,exact,15
+CAHA-T1-10,CAHA-T1-10,exact,23
+CAHA-T1-11,CAHA-T1-11,exact,18
+COL2-1,COL2-1,exact,8
+(ELS-ER05)Bluff,,no match in location sheet,1
+COL1-1,,no match in location sheet,21
+COL1-2,,no match in location sheet,15
+ELS 3-5m,,no match in location sheet,2
+ELS-ER05,,no match in location sheet,30
+ELS-L13,,no match in location sheet,22
+ELS-L13b,,no match in location sheet,4
+PBAY3-0,,no match in location sheet,10
+PBAY3-1,,no match in location sheet,10
+PBay3,,no match in location sheet,1
+Pbay3-100,,no match in location sheet,3
+Pbay3-25,,no match in location sheet,3
+Pbay3-5,,no match in location sheet,3
+BSC35(2),BSC35,second profile,9
+BSC48(2),BSC48,second profile,2
